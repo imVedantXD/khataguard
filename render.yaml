@@ -1,16 +1,12 @@
-services:
-  - type: web
-    name: khataguard
-    runtime: node
-    plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: "3000"
-      - key: ADAPTION_API_KEY
-        sync: false
+Set-Location "C:\Users\Vedant Pandey\downloads\khata_src"
+
+# Update render.yaml automatically
+(Get-Content render.yaml) -replace 'npm install && npm run build', 'npm install --include=dev && npm run build' | Set-Content render.yaml
+
+# Verify the change
+Get-Content render.yaml
+
+# Commit and push to trigger Render auto-deploy
+git add render.yaml
+git commit -m "fix(render): include devDependencies during Vite build"
+git push origin main
